@@ -1,0 +1,132 @@
+.segmented {
+  display: flex;
+  gap: var(--space-1);
+  width: fit-content;
+  padding: var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-muted);
+}
+
+.segmented-option {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+}
+
+.segmented-option[data-selected="true"] {
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.bank-accounts-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+}
+
+.bank-accounts-table th {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bank-accounts-table td {
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.bank-accounts-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.bank-account-name {
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.bank-accounts-table tr[data-archived="true"] .bank-account-name {
+  color: var(--color-text-muted);
+}
+
+.bank-account-actions {
+  width: 1%;
+  text-align: right;
+}
+
+.status-label {
+  display: inline-block;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+}
+
+.status-label[data-status="active"] {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+.status-label[data-status="archived"] {
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 47.99rem) {
+  .bank-accounts-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .bank-accounts-table,
+  .bank-accounts-table tbody {
+    display: block;
+  }
+
+  .bank-accounts-table tr {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "name actions"
+      "status actions";
+    align-items: center;
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .bank-accounts-table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .bank-accounts-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .bank-account-name {
+    grid-area: name;
+  }
+
+  .bank-accounts-table td:nth-child(2) {
+    grid-area: status;
+    padding-top: var(--space-1);
+  }
+
+  .bank-account-actions {
+    grid-area: actions;
+    width: auto;
+  }
+}

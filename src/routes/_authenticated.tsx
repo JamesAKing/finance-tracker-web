@@ -1,4 +1,5 @@
 import { createFileRoute, Outlet, useRouter } from "@tanstack/react-router";
+import { AppShell } from "../layout/AppShell.tsx";
 import { authenticate } from "../session/authenticate.ts";
 import { SessionProvider } from "../session/SessionProvider.tsx";
 
@@ -15,7 +16,9 @@ function AuthenticatedLayout() {
 
   return (
     <SessionProvider user={user}>
-      <Outlet />
+      <AppShell>
+        <Outlet />
+      </AppShell>
     </SessionProvider>
   );
 }
