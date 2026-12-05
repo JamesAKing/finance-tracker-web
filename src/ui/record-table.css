@@ -22,14 +22,14 @@
   box-shadow: var(--shadow-sm);
 }
 
-.bank-accounts-table {
+.record-table {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
   overflow: hidden;
 }
 
-.bank-accounts-table th {
+.record-table th {
   padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--color-border);
   color: var(--color-text-muted);
@@ -40,25 +40,25 @@
   letter-spacing: 0.04em;
 }
 
-.bank-accounts-table td {
+.record-table td {
   padding: var(--space-2) var(--space-4);
   border-bottom: 1px solid var(--color-border);
 }
 
-.bank-accounts-table tbody tr:last-child td {
+.record-table tbody tr:last-child td {
   border-bottom: 0;
 }
 
-.bank-account-name {
+.record-name {
   font-weight: var(--font-weight-medium);
   overflow-wrap: anywhere;
 }
 
-.bank-accounts-table tr[data-archived="true"] .bank-account-name {
+.record-table tr[data-archived="true"] .record-name {
   color: var(--color-text-muted);
 }
 
-.bank-account-actions {
+.record-actions {
   width: 1%;
   text-align: right;
 }
@@ -82,7 +82,7 @@
 }
 
 @media (max-width: 47.99rem) {
-  .bank-accounts-table thead {
+  .record-table thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -90,12 +90,12 @@
     clip-path: inset(50%);
   }
 
-  .bank-accounts-table,
-  .bank-accounts-table tbody {
+  .record-table,
+  .record-table tbody {
     display: block;
   }
 
-  .bank-accounts-table tr {
+  .record-table tr {
     display: grid;
     grid-template-columns: 1fr auto;
     grid-template-areas:
@@ -106,26 +106,26 @@
     border-bottom: 1px solid var(--color-border);
   }
 
-  .bank-accounts-table tbody tr:last-child {
+  .record-table tbody tr:last-child {
     border-bottom: 0;
   }
 
-  .bank-accounts-table td {
+  .record-table td {
     display: block;
     padding: 0;
     border: 0;
   }
 
-  .bank-account-name {
+  .record-name {
     grid-area: name;
   }
 
-  .bank-accounts-table td:nth-child(2) {
+  .record-table td:nth-child(2) {
     grid-area: status;
     padding-top: var(--space-1);
   }
 
-  .bank-account-actions {
+  .record-actions {
     grid-area: actions;
     width: auto;
   }

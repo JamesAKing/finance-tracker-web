@@ -15,7 +15,7 @@ export function BankAccountsTable({
   onRestore,
 }: BankAccountsTableProps) {
   return (
-    <table className="card bank-accounts-table">
+    <table className="card record-table">
       <thead>
         <tr>
           <th scope="col">Name</th>
@@ -37,13 +37,13 @@ export function BankAccountsTable({
 
           return (
             <tr key={bankAccount.id} data-archived={archived}>
-              <td className="bank-account-name">{bankAccount.name}</td>
+              <td className="record-name">{bankAccount.name}</td>
               <td>
                 <span className="status-label" data-status={archived ? "archived" : "active"}>
                   {archived ? "Archived" : "Active"}
                 </span>
               </td>
-              <td className="bank-account-actions">
+              <td className="record-actions">
                 <Menu label={`Actions for ${bankAccount.name}`} items={items} />
               </td>
             </tr>
