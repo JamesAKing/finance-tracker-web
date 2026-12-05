@@ -1,5 +1,8 @@
 /* tslint:disable */
 /* eslint-disable */
+export * from './BankAccount';
+export * from './BankAccountChange';
+export * from './BankAccountInput';
 export * from './CsrfToken';
 export * from './CurrentUser';
 export * from './Liveness';

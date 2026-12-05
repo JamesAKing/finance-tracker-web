@@ -1,7 +1,11 @@
 apis/AuthApi.ts
+apis/BankAccountsApi.ts
 apis/HealthApi.ts
 apis/index.ts
 index.ts
+models/BankAccount.ts
+models/BankAccountChange.ts
+models/BankAccountInput.ts
 models/CsrfToken.ts
 models/CurrentUser.ts
 models/Liveness.ts
