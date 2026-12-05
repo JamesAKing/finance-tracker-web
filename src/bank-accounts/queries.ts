@@ -1,6 +1,5 @@
 import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 import { bankAccountsApi } from "../api/client.ts";
-import { retryCreate } from "../api/retry-create.ts";
 
 export const BANK_ACCOUNT_FILTERS = ["active", "all", "archived"] as const;
 
@@ -15,15 +14,11 @@ export function bankAccountsQueryOptions(filter: BankAccountFilter) {
   });
 }
 
-function useBankAccountMutation<Variables>(
-  mutationFn: (variables: Variables) => Promise<void>,
-  { retry }: { retry?: typeof retryCreate } = {},
-) {
+function useBankAccountMutation<Variables>(mutationFn: (variables: Variables) => Promise<void>) {
   const queryClient = useQueryClient();
 
   return useMutation({
     mutationFn,
-    retry,
     onSettled: () => queryClient.invalidateQueries({ queryKey: bankAccountsKey }),
   });
 }
@@ -32,7 +27,6 @@ export function useCreateBankAccount() {
   return useBankAccountMutation(
     ({ name, idempotencyKey }: { name: string; idempotencyKey: string }) =>
       bankAccountsApi.createBankAccount({ idempotencyKey, bankAccountInput: { name } }),
-    { retry: retryCreate },
   );
 }
 
