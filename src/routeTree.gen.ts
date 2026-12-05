@@ -13,6 +13,7 @@ import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as LoginFailedRouteImport } from './routes/login-failed'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedBankAccountsRouteImport } from './routes/_authenticated/bank-accounts'
+import { Route as AuthenticatedCategoriesRouteImport } from './routes/_authenticated/categories'
 
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
@@ -34,15 +35,22 @@ const AuthenticatedBankAccountsRoute =
     path: '/bank-accounts',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedCategoriesRoute = AuthenticatedCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/login-failed': typeof LoginFailedRoute
   '/bank-accounts': typeof AuthenticatedBankAccountsRoute
+  '/categories': typeof AuthenticatedCategoriesRoute
 }
 export interface FileRoutesByTo {
   '/login-failed': typeof LoginFailedRoute
   '/bank-accounts': typeof AuthenticatedBankAccountsRoute
+  '/categories': typeof AuthenticatedCategoriesRoute
   '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesById {
@@ -50,18 +58,20 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/login-failed': typeof LoginFailedRoute
   '/_authenticated/bank-accounts': typeof AuthenticatedBankAccountsRoute
+  '/_authenticated/categories': typeof AuthenticatedCategoriesRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login-failed' | '/bank-accounts'
+  fullPaths: '/' | '/login-failed' | '/bank-accounts' | '/categories'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login-failed' | '/bank-accounts' | '/'
+  to: '/login-failed' | '/bank-accounts' | '/categories' | '/'
   id:
     | '__root__'
     | '/_authenticated'
     | '/login-failed'
     | '/_authenticated/bank-accounts'
+    | '/_authenticated/categories'
     | '/_authenticated/'
   fileRoutesById: FileRoutesById
 }
@@ -100,16 +110,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBankAccountsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/categories': {
+      id: '/_authenticated/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof AuthenticatedCategoriesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
 interface AuthenticatedRouteChildren {
   AuthenticatedBankAccountsRoute: typeof AuthenticatedBankAccountsRoute
+  AuthenticatedCategoriesRoute: typeof AuthenticatedCategoriesRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedBankAccountsRoute: AuthenticatedBankAccountsRoute,
+  AuthenticatedCategoriesRoute: AuthenticatedCategoriesRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
 

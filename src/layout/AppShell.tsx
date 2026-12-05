@@ -7,6 +7,7 @@ import "./app-shell.css";
 const NAV_ITEMS = [
   { to: "/", label: "Home" },
   { to: "/bank-accounts", label: "Bank accounts" },
+  { to: "/categories", label: "Categories" },
 ] as const;
 
 export function AppShell({ children }: { children: ReactNode }) {

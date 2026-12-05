@@ -1,8 +1,8 @@
 import { type FormEvent, useState } from "react";
 import { Dialog } from "../ui/Dialog.tsx";
-import { BankAccountFields } from "./BankAccountFields.tsx";
+import { NameField } from "../ui/NameField.tsx";
+import { validateName } from "../ui/validate-name.ts";
 import { useCreateBankAccount } from "./queries.ts";
-import { validateBankAccountName } from "./validate-name.ts";
 
 type AddBankAccountDialogProps = {
   open: boolean;
@@ -25,7 +25,7 @@ function AddBankAccountForm({ onDone }: { onDone: () => void }) {
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    const error = validateBankAccountName(name);
+    const error = validateName(name);
     setNameError(error);
     if (error) return;
 
@@ -34,7 +34,7 @@ function AddBankAccountForm({ onDone }: { onDone: () => void }) {
 
   return (
     <form className="form" noValidate onSubmit={submit}>
-      <BankAccountFields name={name} onNameChange={setName} nameError={nameError} />
+      <NameField name={name} onNameChange={setName} nameError={nameError} />
       {createBankAccount.isError && (
         <p className="alert" role="alert">
           We couldn't add the bank account. Try again.
