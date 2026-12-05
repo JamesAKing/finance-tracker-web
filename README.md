@@ -6,7 +6,7 @@ cookie stays first-party.
 
 ## Prerequisites
 
-- Node 24+
+- Node 26+
 - The identity and service repos running (see their READMEs)
 
 ## Run with Vite (day-to-day development)

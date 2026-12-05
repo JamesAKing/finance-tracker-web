@@ -48,5 +48,8 @@
     "*.{json,css,md}": [
       "oxfmt --no-error-on-unmatched-pattern"
     ]
+  },
+  "engines": {
+    "node": ">=26"
   }
 }
