@@ -142,6 +142,18 @@ The token is cached for the life of the page. That's safe because signing in and
 full-page navigations, which start with an empty cache. `useCsrfToken()` is for the rare case
 that needs the token itself, such as the logout form.
 
+### Idempotency keys
+
+Every create (a `POST` that returns `201`) needs an `Idempotency-Key`. The service uses it to
+make sure a retried create doesn't make the same thing twice.
+
+The add form makes a new key with `crypto.randomUUID()` when it opens:
+`useState(() => crypto.randomUUID())`. The dialog only renders the form while it is open, so
+each add gets its own key. If an add fails and the user clicks Add again, it sends the same
+key.
+
+When a new feature adds a create, do the same in its add form.
+
 ## Auth flow
 
 The service and Keycloak handle all sign-in redirects. The browser never gets a token. It only

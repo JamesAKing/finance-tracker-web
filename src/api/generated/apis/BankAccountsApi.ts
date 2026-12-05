@@ -43,6 +43,10 @@ export interface ArchiveBankAccountRequest {
 
 export interface CreateBankAccountRequest {
     /**
+     * A new random value, such as a UUID, for each thing the user creates. Send the same value on every retry of that create. Keys last 24 hours.
+     */
+    idempotencyKey: string;
+    /**
      * 
      */
     bankAccountInput: BankAccountInput;
@@ -135,6 +139,13 @@ export class BankAccountsApi extends runtime.BaseAPI {
      * Creates request options for createBankAccount without sending the request
      */
     async createBankAccountRequestOpts(requestParameters: CreateBankAccountRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['idempotencyKey'] == null) {
+            throw new runtime.RequiredError(
+                'idempotencyKey',
+                'Required parameter "idempotencyKey" was null or undefined when calling createBankAccount().'
+            );
+        }
+
         if (requestParameters['bankAccountInput'] == null) {
             throw new runtime.RequiredError(
                 'bankAccountInput',
@@ -147,6 +158,10 @@ export class BankAccountsApi extends runtime.BaseAPI {
         const headerParameters: runtime.HTTPHeaders = {};
 
         headerParameters['Content-Type'] = 'application/json';
+
+        if (requestParameters['idempotencyKey'] != null) {
+            headerParameters['Idempotency-Key'] = String(requestParameters['idempotencyKey']);
+        }
 
 
         let urlPath = `/bank-accounts`;
@@ -161,7 +176,7 @@ export class BankAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * A command. Returns no body. The Location header gives the new bank account\'s URL.
+     * A command. Returns no body. The Location header gives the new bank account\'s URL. Safe to retry with the same `Idempotency-Key`. A retry gets the first response and creates nothing new.
      * Create a bank account for the signed-in user
      */
     async createBankAccountRaw(requestParameters: CreateBankAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -172,7 +187,7 @@ export class BankAccountsApi extends runtime.BaseAPI {
     }
 
     /**
-     * A command. Returns no body. The Location header gives the new bank account\'s URL.
+     * A command. Returns no body. The Location header gives the new bank account\'s URL. Safe to retry with the same `Idempotency-Key`. A retry gets the first response and creates nothing new.
      * Create a bank account for the signed-in user
      */
     async createBankAccount(requestParameters: CreateBankAccountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {

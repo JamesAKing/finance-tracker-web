@@ -20,6 +20,7 @@ export function AddBankAccountDialog({ open, onClose }: AddBankAccountDialogProp
 function AddBankAccountForm({ onDone }: { onDone: () => void }) {
   const [name, setName] = useState("");
   const [nameError, setNameError] = useState<string>();
+  const [idempotencyKey] = useState(() => crypto.randomUUID());
   const createBankAccount = useCreateBankAccount();
 
   function submit(event: FormEvent) {
@@ -28,7 +29,7 @@ function AddBankAccountForm({ onDone }: { onDone: () => void }) {
     setNameError(error);
     if (error) return;
 
-    createBankAccount.mutate(name.trim(), { onSuccess: onDone });
+    createBankAccount.mutate({ name: name.trim(), idempotencyKey }, { onSuccess: onDone });
   }
 
   return (
