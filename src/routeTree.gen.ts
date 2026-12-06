@@ -14,7 +14,7 @@ import { Route as LoginFailedRouteImport } from './routes/login-failed'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
 import { Route as AuthenticatedBankAccountsRouteImport } from './routes/_authenticated/bank-accounts'
 import { Route as AuthenticatedCategoriesRouteImport } from './routes/_authenticated/categories'
-import { Route as AuthenticatedExpensesRouteImport } from './routes/_authenticated/expenses'
+import { Route as AuthenticatedMonthlyCostsRouteImport } from './routes/_authenticated/monthly-costs'
 
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
@@ -41,24 +41,25 @@ const AuthenticatedCategoriesRoute = AuthenticatedCategoriesRouteImport.update({
   path: '/categories',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
-const AuthenticatedExpensesRoute = AuthenticatedExpensesRouteImport.update({
-  id: '/expenses',
-  path: '/expenses',
-  getParentRoute: () => AuthenticatedRoute,
-} as any)
+const AuthenticatedMonthlyCostsRoute =
+  AuthenticatedMonthlyCostsRouteImport.update({
+    id: '/monthly-costs',
+    path: '/monthly-costs',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/login-failed': typeof LoginFailedRoute
   '/bank-accounts': typeof AuthenticatedBankAccountsRoute
   '/categories': typeof AuthenticatedCategoriesRoute
-  '/expenses': typeof AuthenticatedExpensesRoute
+  '/monthly-costs': typeof AuthenticatedMonthlyCostsRoute
 }
 export interface FileRoutesByTo {
   '/login-failed': typeof LoginFailedRoute
   '/bank-accounts': typeof AuthenticatedBankAccountsRoute
   '/categories': typeof AuthenticatedCategoriesRoute
-  '/expenses': typeof AuthenticatedExpensesRoute
+  '/monthly-costs': typeof AuthenticatedMonthlyCostsRoute
   '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesById {
@@ -67,22 +68,23 @@ export interface FileRoutesById {
   '/login-failed': typeof LoginFailedRoute
   '/_authenticated/bank-accounts': typeof AuthenticatedBankAccountsRoute
   '/_authenticated/categories': typeof AuthenticatedCategoriesRoute
-  '/_authenticated/expenses': typeof AuthenticatedExpensesRoute
+  '/_authenticated/monthly-costs': typeof AuthenticatedMonthlyCostsRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/login-failed' | '/bank-accounts' | '/categories' | '/expenses'
+    '/' | '/login-failed' | '/bank-accounts' | '/categories' | '/monthly-costs'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login-failed' | '/bank-accounts' | '/categories' | '/expenses' | '/'
+  to:
+    '/login-failed' | '/bank-accounts' | '/categories' | '/monthly-costs' | '/'
   id:
     | '__root__'
     | '/_authenticated'
     | '/login-failed'
     | '/_authenticated/bank-accounts'
     | '/_authenticated/categories'
-    | '/_authenticated/expenses'
+    | '/_authenticated/monthly-costs'
     | '/_authenticated/'
   fileRoutesById: FileRoutesById
 }
@@ -128,11 +130,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedCategoriesRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
-    '/_authenticated/expenses': {
-      id: '/_authenticated/expenses'
-      path: '/expenses'
-      fullPath: '/expenses'
-      preLoaderRoute: typeof AuthenticatedExpensesRouteImport
+    '/_authenticated/monthly-costs': {
+      id: '/_authenticated/monthly-costs'
+      path: '/monthly-costs'
+      fullPath: '/monthly-costs'
+      preLoaderRoute: typeof AuthenticatedMonthlyCostsRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
   }
@@ -141,14 +143,14 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteChildren {
   AuthenticatedBankAccountsRoute: typeof AuthenticatedBankAccountsRoute
   AuthenticatedCategoriesRoute: typeof AuthenticatedCategoriesRoute
-  AuthenticatedExpensesRoute: typeof AuthenticatedExpensesRoute
+  AuthenticatedMonthlyCostsRoute: typeof AuthenticatedMonthlyCostsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedBankAccountsRoute: AuthenticatedBankAccountsRoute,
   AuthenticatedCategoriesRoute: AuthenticatedCategoriesRoute,
-  AuthenticatedExpensesRoute: AuthenticatedExpensesRoute,
+  AuthenticatedMonthlyCostsRoute: AuthenticatedMonthlyCostsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
 
