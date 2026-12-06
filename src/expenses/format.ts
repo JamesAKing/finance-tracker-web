@@ -1,4 +1,9 @@
-import { type Frequency, type MonthlyExpense, parseDate } from "../api/generated/index.ts";
+import {
+  type ExpenseSummary,
+  type Frequency,
+  type MonthlyExpense,
+  parseDate,
+} from "../api/generated/index.ts";
 
 const UNIT_NAMES = { week: "week", month: "month", year: "year" } as const;
 const EVERY_ONE = { week: "Weekly", month: "Monthly", year: "Yearly" } as const;
@@ -39,8 +44,12 @@ export function toDate(value: Date | string) {
   return parseDate(value);
 }
 
+export function formatDate(date: Date | string) {
+  return dateLabel.format(toDate(date));
+}
+
 export function formatDueDates(dates: (Date | string)[]) {
-  return dates.map((date) => dateLabel.format(toDate(date))).join(", ");
+  return dates.map(formatDate).join(", ");
 }
 
 export function formatMonth(month: string) {
@@ -53,4 +62,10 @@ export function shiftMonth(month: string, by: number) {
   const shiftedYear = Math.floor(index / 12);
   const shiftedMonth = (index % 12) + 1;
   return `${String(shiftedYear).padStart(4, "0")}-${String(shiftedMonth).padStart(2, "0")}`;
+}
+
+export function formatStatus({ archivedAt, status, endDate }: ExpenseSummary) {
+  if (archivedAt) return "Archived";
+  if (status === "ending" && endDate) return `Ends ${formatDate(endDate)}`;
+  return status === "ended" ? "Ended" : "Active";
 }

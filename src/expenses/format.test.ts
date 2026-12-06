@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
-import type { MonthlyExpense } from "../api/generated/index.ts";
+import { type ExpenseSummary, type MonthlyExpense, parseDate } from "../api/generated/index.ts";
 import {
   formatDueDates,
   formatFrequency,
   formatMoney,
   formatMonth,
   formatMonthAmount,
+  formatStatus,
   shiftMonth,
 } from "./format.ts";
 
@@ -60,5 +61,22 @@ describe("dates and months", () => {
     expect(shiftMonth("2026-12", 1)).toBe("2027-01");
     expect(shiftMonth("2027-01", -1)).toBe("2026-12");
     expect(shiftMonth("2026-06", -1)).toBe("2026-05");
+  });
+});
+
+describe("formatStatus", () => {
+  const summary = (values: Partial<ExpenseSummary>) =>
+    ({ archivedAt: null, status: "active", endDate: null, ...values }) as ExpenseSummary;
+
+  it("shows the end date while an expense is ending", () => {
+    expect(formatStatus(summary({ status: "ending", endDate: parseDate("2027-05-20") }))).toBe(
+      "Ends 20 May 2027",
+    );
+  });
+
+  it("names the other statuses, with archived first", () => {
+    expect(formatStatus(summary({}))).toBe("Active");
+    expect(formatStatus(summary({ status: "ended" }))).toBe("Ended");
+    expect(formatStatus(summary({ status: "ended", archivedAt: new Date() }))).toBe("Archived");
   });
 });

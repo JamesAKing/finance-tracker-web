@@ -4,6 +4,26 @@ import { type ExpenseInput, ResponseError } from "../api/generated/index.ts";
 
 const expensesKey = ["expenses"] as const;
 
+export const ALL_COSTS_FILTERS = ["active", "archived"] as const;
+
+export type AllCostsFilter = (typeof ALL_COSTS_FILTERS)[number];
+
+export function allCostsQueryOptions(filter: AllCostsFilter) {
+  return queryOptions({
+    queryKey: [...expensesKey, "all", filter],
+    queryFn: () => expensesApi.listExpenses({ status: filter }),
+  });
+}
+
+export function useArchiveExpense() {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: (expenseId: string) => expensesApi.archiveExpense({ expenseId }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: expensesKey }),
+  });
+}
+
 export function monthlyExpensesQueryOptions(month: string | undefined) {
   return queryOptions({
     queryKey: [...expensesKey, "monthly", month ?? "current"],
