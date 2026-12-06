@@ -5,6 +5,7 @@ import { useSession } from "../session/use-session.ts";
 import "./app-shell.css";
 
 const NAV_ITEMS = [
+  { to: "/expenses", label: "Monthly costs" },
   { to: "/", label: "Home" },
   { to: "/bank-accounts", label: "Bank accounts" },
   { to: "/categories", label: "Categories" },

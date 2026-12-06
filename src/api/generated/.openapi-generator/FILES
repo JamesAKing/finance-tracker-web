@@ -1,6 +1,7 @@
 apis/AuthApi.ts
 apis/BankAccountsApi.ts
 apis/CategoriesApi.ts
+apis/ExpensesApi.ts
 apis/HealthApi.ts
 apis/index.ts
 index.ts
@@ -12,7 +13,18 @@ models/CategoryChange.ts
 models/CategoryInput.ts
 models/CsrfToken.ts
 models/CurrentUser.ts
+models/ExpenseDetail.ts
+models/ExpenseInput.ts
+models/ExpenseStatus.ts
+models/ExpenseSummary.ts
+models/ExpenseType.ts
+models/ExpenseUpdateInput.ts
+models/ExpenseVersion.ts
+models/Frequency.ts
 models/Liveness.ts
+models/MonthlyExpense.ts
+models/MonthlyExpenses.ts
+models/NamedReference.ts
 models/Problem.ts
 models/Readiness.ts
 models/index.ts
