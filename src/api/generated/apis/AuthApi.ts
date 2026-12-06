@@ -29,6 +29,13 @@ import {
     ProblemToJSON,
 } from '../models/Problem';
 
+export interface BackchannelLogoutRequest {
+    /**
+     * The logout token, a JWT signed by Keycloak
+     */
+    logoutToken: string;
+}
+
 export interface LoginCallbackRequest {
     /**
      * 
@@ -71,6 +78,70 @@ export interface LogoutRequest {
  * 
  */
 export class AuthApi extends runtime.BaseAPI {
+
+    /**
+     * Creates request options for backchannelLogout without sending the request
+     */
+    async backchannelLogoutRequestOpts(requestParameters: BackchannelLogoutRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['logoutToken'] == null) {
+            throw new runtime.RequiredError(
+                'logoutToken',
+                'Required parameter "logoutToken" was null or undefined when calling backchannelLogout().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        const consumes: runtime.Consume[] = [
+            { contentType: 'application/x-www-form-urlencoded' },
+        ];
+        // @ts-ignore: canConsumeForm may be unused
+        const canConsumeForm = runtime.canConsumeForm(consumes);
+
+        let formParams: { append(param: string, value: any): any };
+        let useForm = false;
+        if (useForm) {
+            formParams = new FormData();
+        } else {
+            formParams = new URLSearchParams();
+        }
+
+        if (requestParameters['logoutToken'] != null) {
+            formParams.append('logout_token', requestParameters['logoutToken'] as any);
+        }
+
+
+        let urlPath = `/auth/backchannel-logout`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: formParams,
+        };
+    }
+
+    /**
+     * Called by Keycloak, server to server, not by the browser (OIDC Back-Channel Logout 1.0). Keycloak sends a signed logout token when one of its sessions ends. The service checks it and ends every app session for that Keycloak session (`sid`). There is no cookie or CSRF token. The token\'s signature is what proves the call came from Keycloak. Safe to call again, so a repeated token changes nothing.
+     * End app sessions when Keycloak ends a session
+     */
+    async backchannelLogoutRaw(requestParameters: BackchannelLogoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
+        const requestOptions = await this.backchannelLogoutRequestOpts(requestParameters);
+        const response = await this.request(requestOptions, initOverrides);
+
+        return new runtime.VoidApiResponse(response);
+    }
+
+    /**
+     * Called by Keycloak, server to server, not by the browser (OIDC Back-Channel Logout 1.0). Keycloak sends a signed logout token when one of its sessions ends. The service checks it and ends every app session for that Keycloak session (`sid`). There is no cookie or CSRF token. The token\'s signature is what proves the call came from Keycloak. Safe to call again, so a repeated token changes nothing.
+     * End app sessions when Keycloak ends a session
+     */
+    async backchannelLogout(requestParameters: BackchannelLogoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
+        await this.backchannelLogoutRaw(requestParameters, initOverrides);
+    }
 
     /**
      * Creates request options for getCsrfToken without sending the request

@@ -142,6 +142,18 @@ The token is cached for the life of the page. That's safe because signing in and
 full-page navigations, which start with an empty cache. `useCsrfToken()` is for the rare case
 that needs the token itself, such as the logout form.
 
+### Idempotency keys
+
+Every create (a `POST` that returns `201`) needs an `Idempotency-Key`. The service uses it to
+make sure a retried create doesn't make the same thing twice.
+
+The add form makes a new key with `crypto.randomUUID()` when it opens:
+`useState(() => crypto.randomUUID())`. The dialog only renders the form while it is open, so
+each add gets its own key. If an add fails and the user clicks Add again, it sends the same
+key.
+
+When a new feature adds a create, do the same in its add form.
+
 ## Auth flow
 
 The service and Keycloak handle all sign-in redirects. The browser never gets a token. It only
@@ -177,10 +189,32 @@ creates `src/routeTree.gen.ts` from these files when you run `npm run dev` or
 - `__root.tsx`: wraps all pages. Shows "Page not found" for unknown paths.
 - `_authenticated.tsx`: checks that the user is signed in. The `_` prefix means it has no URL
   path, so it protects all routes in `_authenticated/`.
-- `_authenticated/index.tsx`: the `/` page.
+- `_authenticated/index.tsx`: `/` has no page of its own. It sends you to `/monthly-costs`
+  (Monthly costs), the main page.
+- `_authenticated/bank-accounts.tsx` and `_authenticated/categories.tsx`: the lists, with the
+  status filter in `?status=`.
+- `_authenticated/monthly-costs.tsx`: monthly costs, with the month in `?month=YYYY-MM`. Without
+  it, the service picks the current month and the page shows the month it gets back.
+- `_authenticated/all-costs.tsx`: every expense, with `?status=active` (the default) or
+  `archived`. Archiving asks for confirmation first, because it is final.
 - `login-failed.tsx`: the `/login-failed` page. This is the only public page.
 
 To add a protected page, add a file to `src/routes/_authenticated/`.
+
+Bank accounts and categories share `src/ui/record-table.css` (the table, status label and filter),
+`src/ui/NameField.tsx` and `src/ui/validate-name.ts`. A new list page of the same shape
+should use them too.
+
+Monthly costs (`src/expenses/`):
+
+- The add dialog checks the form before sending, so the user gets quick feedback. The service
+  checks again and its 400 message is shown as it is, for rules the form can't check, such as
+  an archived bank account.
+- `AmountField` takes pounds and pence, shows 2 decimal places when the user leaves it, and
+  `parseAmount` turns the text into whole pence. It lives in `src/expenses/` for now. Move it
+  to `src/ui/` when a second form needs it.
+- The generated client types date lists as `Date[]`, but sends them as `YYYY-MM-DD` strings.
+  `format.ts` accepts both.
 
 The `react/only-export-components` lint rule is off for `src/routes/`. Route files must
 export a `Route` object as well as components. The router plugin moves the components into

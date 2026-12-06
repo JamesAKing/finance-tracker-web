@@ -1,13 +1,13 @@
 import { useId } from "react";
 import { MAX_NAME_LENGTH } from "./validate-name.ts";
 
-type BankAccountFieldsProps = {
+type NameFieldProps = {
   name: string;
   onNameChange: (name: string) => void;
   nameError: string | undefined;
 };
 
-export function BankAccountFields({ name, onNameChange, nameError }: BankAccountFieldsProps) {
+export function NameField({ name, onNameChange, nameError }: NameFieldProps) {
   const nameId = useId();
   const errorId = `${nameId}-error`;
 
