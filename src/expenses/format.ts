@@ -9,6 +9,8 @@ const UNIT_NAMES = { week: "week", month: "month", year: "year" } as const;
 const EVERY_ONE = { week: "Weekly", month: "Monthly", year: "Yearly" } as const;
 
 const monthLabel = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" });
+const monthNameLabel = new Intl.DateTimeFormat("en-GB", { month: "long" });
+const shortDateLabel = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short" });
 const dateLabel = new Intl.DateTimeFormat("en-GB", {
   day: "numeric",
   month: "short",
@@ -68,4 +70,26 @@ export function formatStatus({ archivedAt, status, endDate }: ExpenseSummary) {
   if (archivedAt) return "Archived";
   if (status === "ending" && endDate) return `Ends ${formatDate(endDate)}`;
   return status === "ended" ? "Ended" : "Active";
+}
+
+export function formatShortDate(date: Date | string) {
+  return shortDateLabel.format(toDate(date));
+}
+
+export function formatMonthChange(changeMinor: number) {
+  if (changeMinor === 0) return "No change";
+  const sign = changeMinor > 0 ? "+" : "−";
+  return `${sign}${formatMoney(Math.abs(changeMinor))}`;
+}
+
+export function formatComparedMonth(month: string, previous: string) {
+  const sameYear = month.slice(0, 4) === previous.slice(0, 4);
+  const date = toDate(`${previous}-01`);
+  return `vs ${sameYear ? monthNameLabel.format(date) : monthLabel.format(date)}`;
+}
+
+export function listNames(names: string[], shown = 3) {
+  const listed = names.slice(0, shown).join(", ");
+  const more = names.length - shown;
+  return more > 0 ? `${listed} +${more} more` : listed;
 }

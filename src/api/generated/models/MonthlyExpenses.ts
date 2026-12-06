@@ -20,6 +20,13 @@ import {
     MonthlyExpenseToJSON,
     MonthlyExpenseToJSONTyped,
 } from './MonthlyExpense';
+import type { MonthSummary } from './MonthSummary';
+import {
+    MonthSummaryFromJSON,
+    MonthSummaryFromJSONTyped,
+    MonthSummaryToJSON,
+    MonthSummaryToJSONTyped,
+} from './MonthSummary';
 
 /**
  * 
@@ -34,6 +41,10 @@ export interface MonthlyExpenses {
     /**
      * 
      */
+    summary: MonthSummary;
+    /**
+     * 
+     */
     expenses: Array<MonthlyExpense>;
 }
 
@@ -42,6 +53,7 @@ export interface MonthlyExpenses {
  */
 export function instanceOfMonthlyExpenses(value: object): value is MonthlyExpenses {
     if (!('month' in value) || value['month'] === undefined) return false;
+    if (!('summary' in value) || value['summary'] === undefined) return false;
     if (!('expenses' in value) || value['expenses'] === undefined) return false;
     return true;
 }
@@ -57,6 +69,7 @@ export function MonthlyExpensesFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'month': json['month'],
+        'summary': MonthSummaryFromJSON(json['summary']),
         'expenses': ((json['expenses'] as Array<any>).map(MonthlyExpenseFromJSON)),
     };
 }
@@ -73,6 +86,7 @@ export function MonthlyExpensesToJSONTyped(value?: MonthlyExpenses | null, ignor
     return {
         
         'month': value['month'],
+        'summary': MonthSummaryToJSON(value['summary']),
         'expenses': ((value['expenses'] as Array<any>).map(MonthlyExpenseToJSON)),
     };
 }

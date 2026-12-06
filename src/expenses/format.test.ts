@@ -7,6 +7,7 @@ import {
   formatMonth,
   formatMonthAmount,
   formatStatus,
+  listNames,
   shiftMonth,
 } from "./format.ts";
 
@@ -78,5 +79,12 @@ describe("formatStatus", () => {
     expect(formatStatus(summary({}))).toBe("Active");
     expect(formatStatus(summary({ status: "ended" }))).toBe("Ended");
     expect(formatStatus(summary({ status: "ended", archivedAt: new Date() }))).toBe("Archived");
+  });
+});
+
+describe("listNames", () => {
+  it("lists up to 3 names, then says how many more", () => {
+    expect(listNames(["A", "B"])).toBe("A, B");
+    expect(listNames(["A", "B", "C", "D", "E"])).toBe("A, B, C +2 more");
   });
 });

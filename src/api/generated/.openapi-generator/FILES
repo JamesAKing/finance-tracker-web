@@ -22,9 +22,12 @@ models/ExpenseUpdateInput.ts
 models/ExpenseVersion.ts
 models/Frequency.ts
 models/Liveness.ts
+models/MonthSummary.ts
 models/MonthlyExpense.ts
 models/MonthlyExpenses.ts
 models/NamedReference.ts
+models/NextDue.ts
+models/NextDueExpensesInner.ts
 models/Problem.ts
 models/Readiness.ts
 models/index.ts
