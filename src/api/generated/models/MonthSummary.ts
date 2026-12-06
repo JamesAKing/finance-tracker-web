@@ -32,7 +32,7 @@ export interface MonthSummary {
      */
     period: MonthSummaryPeriodEnum;
     /**
-     * Every payment due in the month, in pence
+     * What to put aside in the month, in pence. The sum of the rows' monthTotalMinor
      */
     totalMinor: number;
     /**

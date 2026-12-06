@@ -27,8 +27,14 @@ export function formatMoney(pence: number) {
   return `£${formatPence(pence)}`;
 }
 
-export function formatMonthAmount({ monthTotalMinor, paymentCount, amountMinor }: MonthlyExpense) {
+export function formatMonthAmount({
+  monthTotalMinor,
+  paymentCount,
+  amountMinor,
+  spread,
+}: MonthlyExpense) {
   const total = formatMoney(monthTotalMinor);
+  if (spread) return `${total} (of ${formatMoney(amountMinor)})`;
   if (paymentCount === 1) return total;
   if (monthTotalMinor === paymentCount * amountMinor) {
     return `${total} (${paymentCount} × ${formatMoney(amountMinor)})`;

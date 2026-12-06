@@ -70,17 +70,21 @@ export interface MonthlyExpense {
      */
     category: NamedReference;
     /**
-     * The sum of the payments due in the month, each at the price on its due date
+     * What to put aside this month. For a spread cost, its monthly share. Otherwise the sum of the payments due in the month, each at the price on its due date
      */
     monthTotalMinor: number;
     /**
-     * 
+     * 1 for a spread cost
      */
     paymentCount: number;
     /**
-     * The dates of the payments due in the month, earliest first
+     * The dates of the payments due in the month, earliest first. For a spread cost, the share's date this month (the anchor's day)
      */
     dueDates: Array<Date>;
+    /**
+     * True for a cost that comes less often than monthly (every 2 months or more, every 5 weeks or more, or yearly). It shows its monthly share every month it applies
+     */
+    spread: boolean;
 }
 
 
@@ -99,6 +103,7 @@ export function instanceOfMonthlyExpense(value: object): value is MonthlyExpense
     if (!('monthTotalMinor' in value) || value['monthTotalMinor'] === undefined) return false;
     if (!('paymentCount' in value) || value['paymentCount'] === undefined) return false;
     if (!('dueDates' in value) || value['dueDates'] === undefined) return false;
+    if (!('spread' in value) || value['spread'] === undefined) return false;
     return true;
 }
 
@@ -122,6 +127,7 @@ export function MonthlyExpenseFromJSONTyped(json: any, ignoreDiscriminator: bool
         'monthTotalMinor': json['monthTotalMinor'],
         'paymentCount': json['paymentCount'],
         'dueDates': json['dueDates'],
+        'spread': json['spread'],
     };
 }
 
@@ -146,6 +152,7 @@ export function MonthlyExpenseToJSONTyped(value?: MonthlyExpense | null, ignoreD
         'monthTotalMinor': value['monthTotalMinor'],
         'paymentCount': value['paymentCount'],
         'dueDates': value['dueDates'],
+        'spread': value['spread'],
     };
 }
 
