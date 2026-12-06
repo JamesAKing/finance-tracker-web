@@ -11,7 +11,7 @@ import {
   useRestoreBankAccount,
 } from "./queries.ts";
 import { StatusFilter } from "./StatusFilter.tsx";
-import "./bank-accounts.css";
+import "../ui/record-table.css";
 
 const EMPTY_MESSAGES: Record<BankAccountFilter, { title: string; body: string }> = {
   active: { title: "No active bank accounts", body: "Add a bank account to get started." },

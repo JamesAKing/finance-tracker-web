@@ -24,8 +24,9 @@ function useBankAccountMutation<Variables>(mutationFn: (variables: Variables) =>
 }
 
 export function useCreateBankAccount() {
-  return useBankAccountMutation((name: string) =>
-    bankAccountsApi.createBankAccount({ bankAccountInput: { name } }),
+  return useBankAccountMutation(
+    ({ name, idempotencyKey }: { name: string; idempotencyKey: string }) =>
+      bankAccountsApi.createBankAccount({ idempotencyKey, bankAccountInput: { name } }),
   );
 }
 

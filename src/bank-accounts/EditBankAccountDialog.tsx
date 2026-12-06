@@ -1,9 +1,9 @@
 import { type FormEvent, useState } from "react";
 import type { BankAccount } from "../api/generated/index.ts";
 import { Dialog } from "../ui/Dialog.tsx";
-import { BankAccountFields } from "./BankAccountFields.tsx";
+import { NameField } from "../ui/NameField.tsx";
+import { validateName } from "../ui/validate-name.ts";
 import { useRenameBankAccount } from "./queries.ts";
-import { validateBankAccountName } from "./validate-name.ts";
 
 type EditBankAccountDialogProps = {
   bankAccount: BankAccount | undefined;
@@ -33,7 +33,7 @@ function EditBankAccountForm({
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    const error = validateBankAccountName(name);
+    const error = validateName(name);
     setNameError(error);
     if (error) return;
 
@@ -42,7 +42,7 @@ function EditBankAccountForm({
 
   return (
     <form className="form" noValidate onSubmit={submit}>
-      <BankAccountFields name={name} onNameChange={setName} nameError={nameError} />
+      <NameField name={name} onNameChange={setName} nameError={nameError} />
       {renameBankAccount.isError && (
         <p className="alert" role="alert">
           We couldn't save the bank account. Try again.

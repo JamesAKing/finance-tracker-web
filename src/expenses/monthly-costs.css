@@ -1,0 +1,62 @@
+.month-nav {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.month-nav .icon-button {
+  font-size: var(--font-size-lg);
+}
+
+.month-nav h2 {
+  min-width: 10rem;
+  text-align: center;
+}
+
+.monthly-amount {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 47.99rem) {
+  .monthly-costs.record-table tr {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "name amount"
+      "due due"
+      "details details";
+    gap: var(--space-1) var(--space-3);
+  }
+
+  .monthly-costs.record-table td.monthly-amount {
+    grid-area: amount;
+    text-align: right;
+  }
+
+  .monthly-costs.record-table td.monthly-due {
+    grid-area: due;
+    padding-top: 0;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .monthly-costs.record-table td.monthly-frequency,
+  .monthly-costs.record-table td.monthly-category {
+    display: inline;
+    color: var(--color-text-muted);
+    font-size: var(--font-size-sm);
+  }
+
+  .monthly-costs.record-table td.monthly-frequency {
+    grid-area: details;
+  }
+
+  .monthly-costs.record-table td.monthly-category {
+    grid-area: details;
+    justify-self: end;
+  }
+
+  .monthly-costs.record-table td.monthly-account {
+    display: none;
+  }
+}
