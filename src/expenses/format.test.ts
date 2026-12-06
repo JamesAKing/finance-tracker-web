@@ -33,6 +33,14 @@ describe("formatMonthAmount", () => {
     ).toBe("£400.00 (4 × £100.00)");
   });
 
+  it("shows a spread cost's share of the full amount", () => {
+    expect(
+      formatMonthAmount(
+        row({ monthTotalMinor: 4_000, paymentCount: 1, amountMinor: 48_000, spread: true }),
+      ),
+    ).toBe("£40.00 (of £480.00)");
+  });
+
   it("shows the number of payments when the price changed in the month", () => {
     expect(
       formatMonthAmount(row({ monthTotalMinor: 5_600, paymentCount: 5, amountMinor: 1_200 })),

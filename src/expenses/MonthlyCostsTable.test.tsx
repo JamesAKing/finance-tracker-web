@@ -16,6 +16,7 @@ const weeklyShop: MonthlyExpense = {
   monthTotalMinor: 40_000,
   paymentCount: 4,
   dueDates: ["2026-12-04", "2026-12-11", "2026-12-18", "2026-12-25"] as unknown as Date[],
+  spread: false,
 };
 
 afterEach(cleanup);
