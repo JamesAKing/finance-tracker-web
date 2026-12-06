@@ -210,6 +210,8 @@ Monthly costs (`src/expenses/`):
 - The add dialog checks the form before sending, so the user gets quick feedback. The service
   checks again and its 400 message is shown as it is, for rules the form can't check, such as
   an archived bank account.
+- The summary cards only show what the service sends in `summary`. The service works out
+  still to pay and next due, because they depend on today's date.
 - `AmountField` takes pounds and pence, shows 2 decimal places when the user leaves it, and
   `parseAmount` turns the text into whole pence. It lives in `src/expenses/` for now. Move it
   to `src/ui/` when a second form needs it.

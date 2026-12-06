@@ -5,6 +5,7 @@ import { AddExpenseDialog } from "./AddExpenseDialog.tsx";
 import { formatMonth, shiftMonth } from "./format.ts";
 import { MonthlyCostsTable } from "./MonthlyCostsTable.tsx";
 import { monthlyExpensesQueryOptions } from "./queries.ts";
+import { SummaryCards } from "./SummaryCards.tsx";
 import "../ui/record-table.css";
 import "./monthly-costs.css";
 
@@ -51,6 +52,10 @@ export function MonthlyCostsPage({ month }: { month: string | undefined }) {
       </div>
 
       {shownMonth && <MonthNav month={shownMonth} />}
+
+      {monthly.isSuccess && (
+        <SummaryCards month={monthly.data.month} summary={monthly.data.summary} />
+      )}
 
       {monthly.isPending && (
         <p className="card state" role="status">
