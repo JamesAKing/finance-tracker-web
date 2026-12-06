@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as LoginFailedRouteImport } from './routes/login-failed'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedAllCostsRouteImport } from './routes/_authenticated/all-costs'
 import { Route as AuthenticatedBankAccountsRouteImport } from './routes/_authenticated/bank-accounts'
 import { Route as AuthenticatedCategoriesRouteImport } from './routes/_authenticated/categories'
 import { Route as AuthenticatedMonthlyCostsRouteImport } from './routes/_authenticated/monthly-costs'
@@ -28,6 +29,11 @@ const LoginFailedRoute = LoginFailedRouteImport.update({
 const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAllCostsRoute = AuthenticatedAllCostsRouteImport.update({
+  id: '/all-costs',
+  path: '/all-costs',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
 const AuthenticatedBankAccountsRoute =
@@ -51,12 +57,14 @@ const AuthenticatedMonthlyCostsRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
   '/login-failed': typeof LoginFailedRoute
+  '/all-costs': typeof AuthenticatedAllCostsRoute
   '/bank-accounts': typeof AuthenticatedBankAccountsRoute
   '/categories': typeof AuthenticatedCategoriesRoute
   '/monthly-costs': typeof AuthenticatedMonthlyCostsRoute
 }
 export interface FileRoutesByTo {
   '/login-failed': typeof LoginFailedRoute
+  '/all-costs': typeof AuthenticatedAllCostsRoute
   '/bank-accounts': typeof AuthenticatedBankAccountsRoute
   '/categories': typeof AuthenticatedCategoriesRoute
   '/monthly-costs': typeof AuthenticatedMonthlyCostsRoute
@@ -66,6 +74,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteWithChildren
   '/login-failed': typeof LoginFailedRoute
+  '/_authenticated/all-costs': typeof AuthenticatedAllCostsRoute
   '/_authenticated/bank-accounts': typeof AuthenticatedBankAccountsRoute
   '/_authenticated/categories': typeof AuthenticatedCategoriesRoute
   '/_authenticated/monthly-costs': typeof AuthenticatedMonthlyCostsRoute
@@ -74,14 +83,25 @@ export interface FileRoutesById {
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/login-failed' | '/bank-accounts' | '/categories' | '/monthly-costs'
+    | '/'
+    | '/login-failed'
+    | '/all-costs'
+    | '/bank-accounts'
+    | '/categories'
+    | '/monthly-costs'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/login-failed' | '/bank-accounts' | '/categories' | '/monthly-costs' | '/'
+    | '/login-failed'
+    | '/all-costs'
+    | '/bank-accounts'
+    | '/categories'
+    | '/monthly-costs'
+    | '/'
   id:
     | '__root__'
     | '/_authenticated'
     | '/login-failed'
+    | '/_authenticated/all-costs'
     | '/_authenticated/bank-accounts'
     | '/_authenticated/categories'
     | '/_authenticated/monthly-costs'
@@ -116,6 +136,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/all-costs': {
+      id: '/_authenticated/all-costs'
+      path: '/all-costs'
+      fullPath: '/all-costs'
+      preLoaderRoute: typeof AuthenticatedAllCostsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/bank-accounts': {
       id: '/_authenticated/bank-accounts'
       path: '/bank-accounts'
@@ -141,6 +168,7 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedRouteChildren {
+  AuthenticatedAllCostsRoute: typeof AuthenticatedAllCostsRoute
   AuthenticatedBankAccountsRoute: typeof AuthenticatedBankAccountsRoute
   AuthenticatedCategoriesRoute: typeof AuthenticatedCategoriesRoute
   AuthenticatedMonthlyCostsRoute: typeof AuthenticatedMonthlyCostsRoute
@@ -148,6 +176,7 @@ interface AuthenticatedRouteChildren {
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAllCostsRoute: AuthenticatedAllCostsRoute,
   AuthenticatedBankAccountsRoute: AuthenticatedBankAccountsRoute,
   AuthenticatedCategoriesRoute: AuthenticatedCategoriesRoute,
   AuthenticatedMonthlyCostsRoute: AuthenticatedMonthlyCostsRoute,

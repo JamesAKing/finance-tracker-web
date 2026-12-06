@@ -6,6 +6,7 @@ import "./app-shell.css";
 
 const NAV_ITEMS = [
   { to: "/monthly-costs", label: "Monthly costs" },
+  { to: "/all-costs", label: "All costs" },
   { to: "/bank-accounts", label: "Bank accounts" },
   { to: "/categories", label: "Categories" },
 ] as const;

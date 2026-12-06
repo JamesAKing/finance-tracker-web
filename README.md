@@ -195,6 +195,8 @@ creates `src/routeTree.gen.ts` from these files when you run `npm run dev` or
   status filter in `?status=`.
 - `_authenticated/monthly-costs.tsx`: monthly costs, with the month in `?month=YYYY-MM`. Without
   it, the service picks the current month and the page shows the month it gets back.
+- `_authenticated/all-costs.tsx`: every expense, with `?status=active` (the default) or
+  `archived`. Archiving asks for confirmation first, because it is final.
 - `login-failed.tsx`: the `/login-failed` page. This is the only public page.
 
 To add a protected page, add a file to `src/routes/_authenticated/`.
