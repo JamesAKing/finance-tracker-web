@@ -14,6 +14,8 @@ import {
   type IntervalUnit,
 } from "./expense-form.ts";
 import { ExpenseRefused, useCreateExpense } from "./queries.ts";
+import "../ui/record-table.css";
+import "./add-expense.css";
 
 type AddExpenseDialogProps = {
   open: boolean;

@@ -83,13 +83,6 @@ export interface ListMonthlyExpensesRequest {
     month?: string;
 }
 
-export interface RestoreExpenseRequest {
-    /**
-     * 
-     */
-    expenseId: string;
-}
-
 export interface UpdateExpenseRequest {
     /**
      * 
@@ -134,7 +127,7 @@ export class ExpensesApi extends runtime.BaseAPI {
     }
 
     /**
-     * A command. Removes the expense from every total, past months too. Archiving twice is fine.
+     * A command. Removes the expense from every total, past months too. Archiving is final. An archived expense can\'t be restored or updated. Archiving twice is fine.
      * Archive an expense
      */
     async archiveExpenseRaw(requestParameters: ArchiveExpenseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
@@ -145,7 +138,7 @@ export class ExpensesApi extends runtime.BaseAPI {
     }
 
     /**
-     * A command. Removes the expense from every total, past months too. Archiving twice is fine.
+     * A command. Removes the expense from every total, past months too. Archiving is final. An archived expense can\'t be restored or updated. Archiving twice is fine.
      * Archive an expense
      */
     async archiveExpense(requestParameters: ArchiveExpenseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
@@ -340,52 +333,6 @@ export class ExpensesApi extends runtime.BaseAPI {
     async listMonthlyExpenses(requestParameters: ListMonthlyExpensesRequest = {}, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MonthlyExpenses> {
         const response = await this.listMonthlyExpensesRaw(requestParameters, initOverrides);
         return await response.value();
-    }
-
-    /**
-     * Creates request options for restoreExpense without sending the request
-     */
-    async restoreExpenseRequestOpts(requestParameters: RestoreExpenseRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['expenseId'] == null) {
-            throw new runtime.RequiredError(
-                'expenseId',
-                'Required parameter "expenseId" was null or undefined when calling restoreExpense().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-
-        let urlPath = `/expenses/{expenseId}/restore`;
-        urlPath = urlPath.replace('{expenseId}', encodeURIComponent(String(requestParameters['expenseId'])));
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-        };
-    }
-
-    /**
-     * A command. Restoring an active expense is fine.
-     * Restore an archived expense
-     */
-    async restoreExpenseRaw(requestParameters: RestoreExpenseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<void>> {
-        const requestOptions = await this.restoreExpenseRequestOpts(requestParameters);
-        const response = await this.request(requestOptions, initOverrides);
-
-        return new runtime.VoidApiResponse(response);
-    }
-
-    /**
-     * A command. Restoring an active expense is fine.
-     * Restore an archived expense
-     */
-    async restoreExpense(requestParameters: RestoreExpenseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<void> {
-        await this.restoreExpenseRaw(requestParameters, initOverrides);
     }
 
     /**
