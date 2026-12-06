@@ -189,11 +189,11 @@ creates `src/routeTree.gen.ts` from these files when you run `npm run dev` or
 - `__root.tsx`: wraps all pages. Shows "Page not found" for unknown paths.
 - `_authenticated.tsx`: checks that the user is signed in. The `_` prefix means it has no URL
   path, so it protects all routes in `_authenticated/`.
-- `_authenticated/index.tsx`: `/` has no page of its own. It sends you to `/expenses`
+- `_authenticated/index.tsx`: `/` has no page of its own. It sends you to `/monthly-costs`
   (Monthly costs), the main page.
 - `_authenticated/bank-accounts.tsx` and `_authenticated/categories.tsx`: the lists, with the
   status filter in `?status=`.
-- `_authenticated/expenses.tsx`: monthly costs, with the month in `?month=YYYY-MM`. Without
+- `_authenticated/monthly-costs.tsx`: monthly costs, with the month in `?month=YYYY-MM`. Without
   it, the service picks the current month and the page shows the month it gets back.
 - `login-failed.tsx`: the `/login-failed` page. This is the only public page.
 

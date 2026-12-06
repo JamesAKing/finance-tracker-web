@@ -12,7 +12,7 @@ function MonthNav({ month }: { month: string }) {
   return (
     <nav aria-label="Month" className="month-nav">
       <Link
-        to="/expenses"
+        to="/monthly-costs"
         search={{ month: shiftMonth(month, -1) }}
         className="button button-ghost icon-button"
       >
@@ -21,7 +21,7 @@ function MonthNav({ month }: { month: string }) {
       </Link>
       <h2>{formatMonth(month)}</h2>
       <Link
-        to="/expenses"
+        to="/monthly-costs"
         search={{ month: shiftMonth(month, 1) }}
         className="button button-ghost icon-button"
       >

@@ -5,7 +5,7 @@ import { useSession } from "../session/use-session.ts";
 import "./app-shell.css";
 
 const NAV_ITEMS = [
-  { to: "/expenses", label: "Monthly costs" },
+  { to: "/monthly-costs", label: "Monthly costs" },
   { to: "/bank-accounts", label: "Bank accounts" },
   { to: "/categories", label: "Categories" },
 ] as const;
@@ -19,7 +19,7 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="app-shell">
       <header className="app-header">
         <div className="app-header-bar">
-          <Link to="/expenses" className="app-brand">
+          <Link to="/monthly-costs" className="app-brand">
             Finance Tracker
           </Link>
           <button
